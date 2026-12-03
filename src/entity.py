@@ -1,13 +1,16 @@
 import random
 class Entity:
     def __init__(self, x:int, y:int, char:str, attack_power:int = 20):
-
         self.x = x
         self.y = y
         self.char = char
         self._hp = 100
         self.attack_power = attack_power
 
+    @property
+    def hp(self) -> int:
+         return self._hp
+    
     def move(self, dx:int, dy:int):
 
         self.x += dx
@@ -30,7 +33,7 @@ class Player(Entity):
 
 class Enemy(Entity):
     def __init__(self, x:int, y:int, char:str = "E"):
-            super().__init__(x, y, char)
+            super().__init__(x, y, char, attack_power = 10)
 
     def random_movement(self, game_map, player:'Entity'):
         directions = [(1, 0),(0, 1),(0, 0),(-1, 0),(0, -1)]

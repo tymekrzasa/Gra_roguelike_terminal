@@ -9,39 +9,48 @@ def main():
     player = Player(x=5, y=5)
     goblin = Enemy(x=2,y=2,char="G")
     game_map = GameMap(width=8, height=8)
-    entities = [player, goblin]
+    enemies = [goblin]
 
     while True:
         clear_screen()
+        print(f"Gracz HP: {player.hp}/100 | Goblin HP: {goblin.hp}/100")
         print("Witaj w grze typu Roguelike")
         print("sterowanie w/a/s/d góra/lewo/dół/prawo \nq wychodzenie z gry")
-        game_map.render(entities)
+
+        alive_entities = [player] + [e for e in enemies if e.is_alive()]
+        game_map.render(alive_entities)
 
         if not player.is_alive():
+            clear_screen()
             print("Game over")
-
+            break
 
         move = input("\nTwój ruch: ").strip().lower()
 
-        if(move == 'q'):
-            print("wychodzenie z gry")
-            break
-        elif move == 'w':
-            if (game_map.is_inside(player.x, player.y - 1)):
-                player.move(0, -1)
-                goblin.random_movement(game_map, player)
-        elif move == 'a':
-            if (game_map.is_inside(player.x - 1, player.y)):
-                player.move(-1, 0)
-                goblin.random_movement(game_map, player)
-        elif move == 's':
-            if (game_map.is_inside(player.x, player.y + 1)):
-                player.move(0, 1)
-                goblin.random_movement(game_map, player)
-        elif move == 'd':
-            if (game_map.is_inside(player.x + 1, player.y)):
-                player.move(1, 0)
-                goblin.random_movement(game_map, player)
+        dx, dy = 0, 0
+        if move == 'w': dy = -1
+        elif move == 's': dy = 1
+        elif move == 'a': dx = -1
+        elif move == 'd': dx = 1
+        elif move == 'q': break
+        else:
+            continue
+            
+        target_x = player.x + dx
+        target_y = player.y + dy
+
+        if (game_map.is_inside(target_x, target_y)):
+            for enemy in enemies:
+                if target_x == enemy.x and target_y == enemy.y:
+                    player.attack(enemy)
+                else:
+                    player.move(dx, dy)
+
+        for enemy in enemies:
+            if enemy.is_alive():
+                enemy.random_movement(game_map, player)
+
+
 
 if __name__ == "__main__":
     main()
