@@ -1,3 +1,4 @@
+from item import HealthPotion
 from entity import Player, Enemy
 from game_map import GameMap
 import os
@@ -6,10 +7,12 @@ def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
 
 def main():
+    potion = HealthPotion(x=4, y=4)
     player = Player(x=5, y=5)
     goblin = Enemy(x=2,y=2,char="G")
     game_map = GameMap(width=8, height=8)
     enemies = [goblin]
+    items = [potion]
 
     while True:
         clear_screen()
