@@ -17,3 +17,10 @@ class HealthPotion(Item):
     def use(self, target) -> str:
         target.heal(self.heal_amount)
         return f"Wypito {self.name}! Odzyskano {self.heal_amount} HP."
+
+class Inventory:
+    def __init__(self):
+        self._items: list[Item] = []
+
+    def add(self, item: Item):
+        self._items.append(item)
