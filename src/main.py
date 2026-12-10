@@ -37,7 +37,9 @@ def main():
         elif move == 'a': dx = -1
         elif move == 'd': dx = 1
         elif move == 'q': break
-        elif move == 'i': backpack.open_inventory()
+        elif move == 'i': 
+            backpack.open_inventory()
+            choice = input("wybierz przedmiot:").strip().lower()
         else:
             continue
             
@@ -55,8 +57,6 @@ def main():
             for enemy in enemies:
                 if enemy.is_alive():
                     enemy.random_movement(game_map, player)
-
-
 
 if __name__ == "__main__":
     main()
