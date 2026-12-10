@@ -1,4 +1,4 @@
-from item import HealthPotion
+from item import HealthPotion, Inventory
 from entity import Player, Enemy
 from game_map import GameMap
 import os
@@ -13,6 +13,7 @@ def main():
     game_map = GameMap(width=8, height=8)
     enemies = [goblin]
     items = [potion]
+    backpack = Inventory()
 
     while True:
         clear_screen()
@@ -36,6 +37,7 @@ def main():
         elif move == 'a': dx = -1
         elif move == 'd': dx = 1
         elif move == 'q': break
+        elif move == 'i': backpack.open_inventory()
         else:
             continue
             
@@ -49,9 +51,10 @@ def main():
                 else:
                     player.move(dx, dy)
 
-        for enemy in enemies:
-            if enemy.is_alive():
-                enemy.random_movement(game_map, player)
+        if move != 'i':
+            for enemy in enemies:
+                if enemy.is_alive():
+                    enemy.random_movement(game_map, player)
 
 
 

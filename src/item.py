@@ -24,3 +24,8 @@ class Inventory:
 
     def add(self, item: Item):
         self._items.append(item)
+
+    def open_inventory(self):
+        print("posiadasz:")
+        for i in self._items:
+            print(f"{i}\n")
