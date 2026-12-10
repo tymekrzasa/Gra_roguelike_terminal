@@ -19,13 +19,15 @@ class HealthPotion(Item):
         return f"Wypito {self.name}! Odzyskano {self.heal_amount} HP."
 
 class Inventory:
-    def __init__(self):
+    def __init__(self, capacity: int = 5):
+        self.capacity = capacity
         self._items: list[Item] = []
 
     def add(self, item: Item):
-        self._items.append(item)
-
+        if len(self._items) <= self.capacity:
+            self._items.append(item)
+    
     def open_inventory(self):
         print("posiadasz:")
-        for i in self._items:
-            print(f"{i}\n")
+        for item in self._items:
+            print(f"{item}\n")
