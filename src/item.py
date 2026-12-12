@@ -11,7 +11,7 @@ class Item:
 
 class HealthPotion(Item):
     def __init__(self, x:int, y:int, heal_amount: int = 10):
-        super().__init__(name="Mikstura Leczenia", x=x, y=y, char="P")
+        super().__init__(name="Mikstura Leczenia", x=x, y=y, char="p")
         self.heal_amount = heal_amount
 
     def use(self, target) -> str:

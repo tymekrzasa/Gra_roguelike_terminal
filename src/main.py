@@ -9,14 +9,15 @@ def clear_screen():
 def main(): 
     player = Player(x=5, y=5)
     goblin = Enemy(x=2,y=2,char="G")
+    warrior = Enemy(x=4,y=4,char="W")
     game_map = GameMap(width=8, height=8)
-    enemies = [goblin]
-    items = [HealthPotion(x=3, y=2), HealthPotion(x=3, y=3)]
+    enemies = [goblin, warrior]
+    items = [HealthPotion(x=3, y=2), HealthPotion(x=2, y=3)]
     backpack = Inventory()
 
     while True:
         clear_screen()
-        print(f"Gracz HP: {player.hp}/100 | Goblin HP: {goblin.hp}/100")
+        print(f"Gracz HP: {player.hp}/100 | Goblin HP: {goblin.hp}/100 | Warrior HP: {warrior.hp}/100")
         print("Witaj w grze typu Roguelike")
         print("sterowanie -> w/a/s/d góra/lewo/dół/prawo \nq -> wychodzenie z gry \ni -> ekwipunek")
         
@@ -52,11 +53,15 @@ def main():
         target_y = player.y + dy
 
         if (game_map.is_inside(target_x, target_y)):
-            for enemy in enemies:
-                if target_x == enemy.x and target_y == enemy.y and enemy.is_alive():
+            attacked = False
+            for enemy in alive_enemies:
+                if target_x == enemy.x and target_y == enemy.y:
                     player.attack(enemy)
-                else:
-                    player.move(dx, dy)
+                    attacked = True
+                    break
+
+            if not attacked:
+                player.move(dx, dy)
 
             for item in items:
                 if target_x == item.x and target_y == item.y:
