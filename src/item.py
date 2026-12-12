@@ -30,4 +30,4 @@ class Inventory:
     def open_inventory(self):
         print("posiadasz:")
         for item in self._items:
-            print(f"{item}\n")
+            print(f"{item.name}\n")

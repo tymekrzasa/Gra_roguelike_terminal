@@ -6,23 +6,24 @@ import os
 def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
 
-def main():
-    potion = HealthPotion(x=4, y=4)
+def main(): 
     player = Player(x=5, y=5)
     goblin = Enemy(x=2,y=2,char="G")
     game_map = GameMap(width=8, height=8)
     enemies = [goblin]
-    items = [potion]
+    items = [HealthPotion(x=3, y=2)]
     backpack = Inventory()
 
     while True:
         clear_screen()
         print(f"Gracz HP: {player.hp}/100 | Goblin HP: {goblin.hp}/100")
         print("Witaj w grze typu Roguelike")
-        print("sterowanie w/a/s/d góra/lewo/dół/prawo \nq wychodzenie z gry")
+        print("sterowanie -> w/a/s/d góra/lewo/dół/prawo \nq -> wychodzenie z gry \ni -> ekwipunek")
+        
 
-        alive_entities = [player] + [e for e in enemies if e.is_alive()]
-        game_map.render(alive_entities)
+        alive_enemies = [e for e in enemies if e.is_alive()]
+        render_entities = [player] + alive_enemies + items
+        game_map.render(render_entities)
 
         if not player.is_alive():
             clear_screen()
@@ -48,14 +49,18 @@ def main():
 
         if (game_map.is_inside(target_x, target_y)):
             for enemy in enemies:
-                if target_x == enemy.x and target_y == enemy.y:
+                if target_x == enemy.x and target_y == enemy.y and enemy.is_alive():
                     player.attack(enemy)
                 else:
                     player.move(dx, dy)
 
+            for item in items:
+                if target_x == item.x and target_y == item.y:
+                    backpack.add(item)
+                    items.remove(item)
+
         if move != 'i':
-            for enemy in enemies:
-                if enemy.is_alive():
+            for enemy in alive_enemies:
                     enemy.random_movement(game_map, player)
 
 if __name__ == "__main__":
