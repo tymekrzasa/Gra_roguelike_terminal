@@ -11,7 +11,7 @@ def main():
     goblin = Enemy(x=2,y=2,char="G")
     game_map = GameMap(width=8, height=8)
     enemies = [goblin]
-    items = [HealthPotion(x=3, y=2)]
+    items = [HealthPotion(x=3, y=2), HealthPotion(x=3, y=3)]
     backpack = Inventory()
 
     while True:
@@ -39,8 +39,12 @@ def main():
         elif move == 'd': dx = 1
         elif move == 'q': break
         elif move == 'i': 
+            clear_screen()
             backpack.open_inventory()
-            choice = input("wybierz przedmiot:").strip().lower()
+            choice = input("wybierz przedmiot: ").strip().lower()
+            if choice.isdigit():
+                backpack.use_item(int(choice) - 1, player)
+            continue
         else:
             continue
             

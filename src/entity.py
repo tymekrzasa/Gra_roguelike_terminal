@@ -35,7 +35,6 @@ class Entity:
 class Player(Entity):
     def __init__(self, x:int, y:int):
         super().__init__(x,y, char = "*", attack_power = 25)
-        self.inventory = []
 
 class Enemy(Entity):
     def __init__(self, x:int, y:int, char:str = "E"):

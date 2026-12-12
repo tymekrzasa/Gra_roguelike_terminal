@@ -10,7 +10,7 @@ class Item:
         pass
 
 class HealthPotion(Item):
-    def __init__(self, x:int, y:int, heal_amount: int = 50):
+    def __init__(self, x:int, y:int, heal_amount: int = 10):
         super().__init__(name="Mikstura Leczenia", x=x, y=y, char="P")
         self.heal_amount = heal_amount
 
@@ -28,6 +28,16 @@ class Inventory:
             self._items.append(item)
     
     def open_inventory(self):
-        print("posiadasz:")
-        for item in self._items:
-            print(f"{item.name}\n")
+        print("Ekwipunek")
+        if not self._items:
+            print("Plecak jest pusty.")
+            return
+        print("posiadasz: ")
+        for idx, item in enumerate(self._items, start=1):
+            print(f"{idx}. {item.name}")
+
+    def use_item(self, index: int, target):
+        if 0 <= index < len(self._items):
+            item = self._items.pop(index)
+            return item.use(target)
+        return "Nie ma przedmiotu o takim numerze."
