@@ -1,4 +1,3 @@
-
 class Item:
     def __init__(self, name:str,x:int, y:int, char:str):
         self.name = name
@@ -17,6 +16,15 @@ class HealthPotion(Item):
     def use(self, target) -> str:
         target.heal(self.heal_amount)
         return f"Wypito {self.name}! Odzyskano {self.heal_amount} HP."
+
+def Sword(Item):
+    def __init__(self, x:int, y:int, attack_bonus = "10"):
+        super().__init__(name="Miecz", x=x, y=y, char="s")
+        self.attack_bonus = attack_bonus
+
+    def use(self, target) -> str:
+        
+        return f"Założono {self.name}!"
 
 class Inventory:
     def __init__(self, capacity: int = 5):

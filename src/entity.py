@@ -9,7 +9,7 @@ class Entity:
 
     @property
     def hp(self) -> int:
-         return self._hp
+        return self._hp
     
     def move(self, dx:int, dy:int):
 
